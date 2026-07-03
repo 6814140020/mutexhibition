@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MUT Exhibition 2569</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#090d16">
+    
+    <!-- สิทธิพิเศษสำหรับ iOS (iPhone) เพื่อให้แสดงผลแบบแอปเต็มหน้าจอไม่มีแถบบราวเซอร์ -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="logo-192.png">
+    
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #090d16;
+        }
+        iframe {
+            width: 100%; height: 100%; border: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- ⚠️ ให้เปลี่ยน URL ตรงนี้เป็นลิงก์ Web App Google Apps Script ของคุณที่ลงท้ายด้วย /exec -->
+    <iframe src="[https://script.google.com/a/macros/mut.ac.th/s/AKfycbxROR_EdwKODd7I1ErNzIBH0LbmUBwW04jXDWPqO4g/exec](https://script.google.com/a/macros/mut.ac.th/s/AKfycbxROR_EdwKODd7I1ErNzIBH0LbmUBwW04jXDWPqO4g/exec)" allow="geolocation; camera; microphone"></iframe>
+    
+    <script>
+        // ลงทะเบียน Service Worker เพื่อจัดเก็บความจำแคช
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('PWA: Service Worker ทำงานเรียบร้อย:', reg.scope))
+                    .catch(err => console.log('PWA: ลงทะเบียนล้มเหลว:', err));
+            });
+        }
+    </script>
+</body>
+</html>
